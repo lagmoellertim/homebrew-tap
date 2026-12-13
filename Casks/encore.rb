@@ -21,7 +21,9 @@ cask "encore" do
 
   # Encore isn't notarised, so macOS would block the first launch of a downloaded copy.
   postflight_steps do
-    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/Encore.app"]
+    run "/usr/bin/xattr",
+        args:           ["-dr", "com.apple.quarantine", "{{appdir}}/Encore.app"],
+        writable_paths: ["{{appdir}}/Encore.app"]
   end
 
   # Songs and library folders (~/Music/Encore by default) are left alone.
